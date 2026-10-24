@@ -1,0 +1,40 @@
+{
+  "sources": [
+    {
+      "source": "celavie",
+      "allowed": true,
+      "url": "https://celavie.com.ar/shop/top-deportivo/",
+      "adapter": "matrix",
+      "product_selector": ".summary .product_title",
+      "sku_selector": ".summary .sku",
+      "row_selector": "#clv-matrix .clv-mx-row",
+      "row_name_selector": ".clv-mx-nm",
+      "row_stock_selector": ".clv-mx-st",
+      "row_quantity_selector": ".clv-mx-step input",
+      "summary_count_selector": "#clv-matrix .clv-mx-tot .t1",
+      "summary_total_selector": "#clv-matrix .clv-mx-tot .t2",
+      "quantities": [1, 2, 3],
+      "unit_price_selector": ".summary.entry-summary > .price",
+      "currency": "ARS",
+      "settle_ms": 100
+    },
+    {
+      "source": "identibasics",
+      "allowed": true,
+      "url": "https://www.identibasics.com/cotizar.html",
+      "product_selector": "h1",
+      "product_variant_key": "producto",
+      "variant_controls": [
+        {"selector": ".variant-producto", "kind": "select", "name": "producto"},
+        {"selector": ".variant-talle", "kind": "select", "name": "talle", "include": ["L"]},
+        {"selector": ".variant-colors .color-swatch", "kind": "button", "name": "color", "include": ["Negro"]}
+      ],
+      "quantity_selector": ".variant-row .variant-qty input",
+      "quantities": [3, 5, 10],
+      "unit_price_selector": "#orderSummary .summary-label small",
+      "total_price_selector": "#totalPrice",
+      "currency": "ARS",
+      "settle_ms": 150
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+<!doctype html><html><body>
+<h1 class="name">Buzo base</h1><span class="sku">BUZ-02</span>
+<label><input type="radio" name="color" value="negro" checked>Negro</label>
+<label><input type="radio" name="color" value="gris">Gris</label>
+<input id="qty" type="number" value="3"><span id="unit"></span><span id="total"></span>
+<script>function update(){let q=Number(document.querySelector('#qty').value),p=q>=10?700:800;document.querySelector('#unit').textContent='$ '+p;document.querySelector('#total').textContent='$ '+(q*p);}document.querySelectorAll('input').forEach(x=>x.addEventListener('change',update));update();</script>
+</body></html>

@@ -1,0 +1,9 @@
+<!doctype html><html><body>
+<h1 class="name">Top Deportivo</h1><span class="sku">ART 7403</span><p class="price">$ 1.000</p>
+<div id="matrix">
+  <div class="row"><span class="label">Chocolate · Talle M</span><span class="stock">4 en stock</span><input type="number" value="0" max="4"></div>
+  <div class="row"><span class="label">Crema · Talle L</span><span class="stock">Agotado</span><input type="number" value="0" max="2"></div>
+  <span class="count">0 seleccionadas</span><span class="total">$ 0</span>
+</div>
+<script>function update(){let q=[...document.querySelectorAll('.row input')].reduce((s,i)=>s+Number(i.value),0);document.querySelector('.count').textContent=q+' seleccionadas';document.querySelector('.total').textContent='$ '+(q*1000)}document.querySelectorAll('.row input').forEach(i=>i.addEventListener('input',update));update()</script>
+</body></html>

@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.4.0",
+  "protocol": "AHP+",
+  "protocol_version": "1.4.0",
+  "cli_version_created": "1.4.2",
+  "instance_id": "7726da39-fbf1-4bfc-9196-96e47a9e4c34",
+  "project_id": "scraper_enki_workana",
+  "owner": "johan",
+  "root": ".ahp",
+  "created_at": "2026-10-24T03:11:26.472Z",
+  "certainty_levels": [
+    "VERIFIED",
+    "USER_CONFIRMED",
+    "INFERRED",
+    "UNVERIFIED",
+    "STALE",
+    "CONFLICTED"
+  ],
+  "governance": {
+    "source_of_truth": "git",
+    "state_scope": "one-instance-per-git-repository",
+    "network_mutations": "never",
+    "external_actions_require_authority": true
+  }
+}

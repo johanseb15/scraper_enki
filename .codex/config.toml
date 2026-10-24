@@ -1,0 +1,5 @@
+# AHP+:BEGIN
+[mcp_servers.ahp]
+command = "node"
+args = ["node_modules/@jossuealcala/ahp-plus/bin/ahp.mjs", "live", "serve", "."]
+# AHP+:END

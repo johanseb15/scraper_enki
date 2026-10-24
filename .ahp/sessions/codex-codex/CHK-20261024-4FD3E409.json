@@ -1,0 +1,307 @@
+{
+  "schema_version": "1.4.0",
+  "id": "CHK-20261024-4FD3E409",
+  "kind": "checkpoint",
+  "session_id": "codex-codex",
+  "project_id": "scraper_enki_workana",
+  "summary": "Workana CLI real run 20261024T031434Z-be65fece: 21 observations, 15 exact CELAVIE and 6 indicative IdentiBasics; full Python suite 1392 passed; AHP strict verify passed",
+  "objective": "Establish verified project context",
+  "next_action": "Review local artifacts and decide whether to commit; do not push without new instruction",
+  "files": [],
+  "validations": [],
+  "blockers": [],
+  "actor": {
+    "name": "codex",
+    "platform": "codex",
+    "model": "unknown"
+  },
+  "git": {
+    "branch": "feat/workana-rebuild-notebook",
+    "commit": "ccb507b6e290eed6f1543d1424708626a32d0ca4",
+    "tree": "d21f6c38045ad2552258d7a2333f9149280c70d1",
+    "working_tree": "DIRTY",
+    "changed_files": [
+      {
+        "code": " M",
+        "path": ".gitignore"
+      },
+      {
+        "code": " M",
+        "path": "README.md"
+      },
+      {
+        "code": "??",
+        "path": ".agents/skills/ahp/SKILL.md"
+      },
+      {
+        "code": "??",
+        "path": ".agents/skills/ahp/agents/openai.yaml"
+      },
+      {
+        "code": "??",
+        "path": ".ahp/INDEX.md"
+      },
+      {
+        "code": "??",
+        "path": ".ahp/README.md"
+      },
+      {
+        "code": "??",
+        "path": ".ahp/identities/devices/DEV-20261024-FA9030E1.json"
+      },
+      {
+        "code": "??",
+        "path": ".ahp/manifest.json"
+      },
+      {
+        "code": "??",
+        "path": ".ahp/sessions/codex-codex/CHK-20261024-A1463C99.json"
+      },
+      {
+        "code": "??",
+        "path": ".ahp/state/project.json"
+      },
+      {
+        "code": "??",
+        "path": ".codex/config.toml"
+      },
+      {
+        "code": "??",
+        "path": "AGENTS.md"
+      },
+      {
+        "code": "??",
+        "path": "AHP_INSTRUCTIONS.md"
+      },
+      {
+        "code": "??",
+        "path": "config/workana_sources.example.json"
+      },
+      {
+        "code": "??",
+        "path": "docs/WORKANA-VYNTRAVA-ENTREGA.md"
+      },
+      {
+        "code": "??",
+        "path": "docs/superpowers/plans/2026-10-23-workana-rebuild.md"
+      },
+      {
+        "code": "??",
+        "path": "docs/superpowers/specs/2026-10-23-workana-rebuild-design.md"
+      },
+      {
+        "code": "??",
+        "path": "package-lock.json"
+      },
+      {
+        "code": "??",
+        "path": "package.json"
+      },
+      {
+        "code": "??",
+        "path": "scripts/install_workana_task.ps1"
+      },
+      {
+        "code": "??",
+        "path": "scripts/run_workana.ps1"
+      },
+      {
+        "code": "??",
+        "path": "scripts/workana_live_inspect.py"
+      },
+      {
+        "code": "??",
+        "path": "src/workana/__init__.py"
+      },
+      {
+        "code": "??",
+        "path": "src/workana/cli.py"
+      },
+      {
+        "code": "??",
+        "path": "src/workana/extractor.py"
+      },
+      {
+        "code": "??",
+        "path": "src/workana/model.py"
+      },
+      {
+        "code": "??",
+        "path": "src/workana/storage.py"
+      },
+      {
+        "code": "??",
+        "path": "tests/fixtures/workana_matrix.html"
+      },
+      {
+        "code": "??",
+        "path": "tests/fixtures/workana_radio.html"
+      },
+      {
+        "code": "??",
+        "path": "tests/fixtures/workana_select.html"
+      },
+      {
+        "code": "??",
+        "path": "tests/test_workana_cli.py"
+      },
+      {
+        "code": "??",
+        "path": "tests/test_workana_extractor.py"
+      },
+      {
+        "code": "??",
+        "path": "tests/test_workana_storage.py"
+      }
+    ],
+    "working_tree_digest": "b05e84cc4eaff0f9c05ef2af8c681763dbfb634fd2c4fc8794a20cb89b89cf66",
+    "project_working_tree": "DIRTY",
+    "project_changed_files": [
+      {
+        "code": " M",
+        "path": ".gitignore"
+      },
+      {
+        "code": " M",
+        "path": "README.md"
+      },
+      {
+        "code": "??",
+        "path": ".agents/skills/ahp/SKILL.md"
+      },
+      {
+        "code": "??",
+        "path": ".agents/skills/ahp/agents/openai.yaml"
+      },
+      {
+        "code": "??",
+        "path": ".codex/config.toml"
+      },
+      {
+        "code": "??",
+        "path": "AGENTS.md"
+      },
+      {
+        "code": "??",
+        "path": "AHP_INSTRUCTIONS.md"
+      },
+      {
+        "code": "??",
+        "path": "config/workana_sources.example.json"
+      },
+      {
+        "code": "??",
+        "path": "docs/WORKANA-VYNTRAVA-ENTREGA.md"
+      },
+      {
+        "code": "??",
+        "path": "docs/superpowers/plans/2026-10-23-workana-rebuild.md"
+      },
+      {
+        "code": "??",
+        "path": "docs/superpowers/specs/2026-10-23-workana-rebuild-design.md"
+      },
+      {
+        "code": "??",
+        "path": "package-lock.json"
+      },
+      {
+        "code": "??",
+        "path": "package.json"
+      },
+      {
+        "code": "??",
+        "path": "scripts/install_workana_task.ps1"
+      },
+      {
+        "code": "??",
+        "path": "scripts/run_workana.ps1"
+      },
+      {
+        "code": "??",
+        "path": "scripts/workana_live_inspect.py"
+      },
+      {
+        "code": "??",
+        "path": "src/workana/__init__.py"
+      },
+      {
+        "code": "??",
+        "path": "src/workana/cli.py"
+      },
+      {
+        "code": "??",
+        "path": "src/workana/extractor.py"
+      },
+      {
+        "code": "??",
+        "path": "src/workana/model.py"
+      },
+      {
+        "code": "??",
+        "path": "src/workana/storage.py"
+      },
+      {
+        "code": "??",
+        "path": "tests/fixtures/workana_matrix.html"
+      },
+      {
+        "code": "??",
+        "path": "tests/fixtures/workana_radio.html"
+      },
+      {
+        "code": "??",
+        "path": "tests/fixtures/workana_select.html"
+      },
+      {
+        "code": "??",
+        "path": "tests/test_workana_cli.py"
+      },
+      {
+        "code": "??",
+        "path": "tests/test_workana_extractor.py"
+      },
+      {
+        "code": "??",
+        "path": "tests/test_workana_storage.py"
+      }
+    ],
+    "project_working_tree_digest": "ecb19d517ae17104d538ebf5a305e687acb53d35d8ccda6581e0b055ce87fd23",
+    "ahp_state_working_tree": "DIRTY",
+    "ahp_state_changed_files": [
+      {
+        "code": "??",
+        "path": ".ahp/INDEX.md"
+      },
+      {
+        "code": "??",
+        "path": ".ahp/README.md"
+      },
+      {
+        "code": "??",
+        "path": ".ahp/identities/devices/DEV-20261024-FA9030E1.json"
+      },
+      {
+        "code": "??",
+        "path": ".ahp/manifest.json"
+      },
+      {
+        "code": "??",
+        "path": ".ahp/sessions/codex-codex/CHK-20261024-A1463C99.json"
+      },
+      {
+        "code": "??",
+        "path": ".ahp/state/project.json"
+      }
+    ],
+    "upstream": null,
+    "ahead": null,
+    "behind": null
+  },
+  "created_at": "2026-10-24T03:21:26.712Z",
+  "integrity": {
+    "algorithm": "sha256",
+    "canonicalization": "ahp-canonical-json-v1",
+    "digest": "447f92d5a7edb26341081a5c1b6fd1e63b5a899bd1bb0f62c604f5fb24fa35f4"
+  }
+}

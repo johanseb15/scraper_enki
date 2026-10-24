@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.4.0",
+  "id": "DEV-20261024-FA9030E1",
+  "kind": "device_identity",
+  "project_id": "scraper_enki_workana",
+  "name": "codex on SEBASTIANM",
+  "platform": "codex",
+  "assurance": "device-key-pair",
+  "status": "ACTIVE",
+  "keys": {
+    "signing": {
+      "algorithm": "ed25519",
+      "key_id": "ed25519:eaa131c2106db18766f005ae27ba4a77",
+      "public_jwk": {
+        "kty": "OKP",
+        "crv": "Ed25519",
+        "x": "L9V1W0qUH8YPuwena_bKvyywu5cjA8vAA_QLw4eVy8U"
+      }
+    },
+    "encryption": {
+      "algorithm": "x25519",
+      "key_id": "x25519:d502a6c7451e0375b7304182da431bd5",
+      "public_jwk": {
+        "kty": "OKP",
+        "crv": "X25519",
+        "x": "itxlIYsShLDFXlqSd3qEHrSPqTehx7ziY0NJikhYpjo"
+      }
+    }
+  },
+  "created_at": "2026-10-24T03:17:50.719Z",
+  "integrity": {
+    "algorithm": "sha256",
+    "canonicalization": "ahp-canonical-json-v1",
+    "digest": "95ce55f4bd146256db0cfde07a139a36ad785bf81619d72968887cf2fa0659d8"
+  }
+}

@@ -1,5 +1,9 @@
 # Enki
 
+## Extensión Vyntrava / Workana
+
+Monitor local de precios publicados por producto, variante y cantidad con Playwright, SQLite, JSON/CSV y evidencia HTML. Ejecutar en Windows con `scripts/run_workana.ps1`; configuración y validación comercial en [la guía de entrega](docs/WORKANA-VYNTRAVA-ENTREGA.md). Las observaciones de la extensión no se promueven automáticamente a ofertas comparables del núcleo de Enki.
+
 ## Demo comercial local
 
 ```powershell

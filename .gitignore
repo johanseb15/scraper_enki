@@ -40,6 +40,7 @@ frontend/CLAUDE.md
 
 # Live run artifacts
 data/live/
+data/output/
 data/live_diagnostics/
 data/live_specific/
 data/live_temporal_strong/
@@ -51,3 +52,13 @@ scraper_enki.xml
 baseline-demo.log
 frontend/frontend-build.log
 frontend/frontend-tests.log
+
+# AHP+:BEGIN
+!.ahp/
+!.ahp/**
+.ahp/cache/
+.ahp/tmp/
+# AHP+:END
+
+# Project-local AHP+ dependency binaries
+node_modules/

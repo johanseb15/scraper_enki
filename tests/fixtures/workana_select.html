@@ -1,0 +1,7 @@
+<!doctype html><html><body>
+<h1 class="name">Remera lisa</h1><span class="sku">REM-01</span>
+<select id="color"><option value="rojo">Rojo</option><option value="azul">Azul</option></select>
+<select id="size"><option value="s">S</option><option value="m">M</option></select>
+<input id="qty" type="number" value="1"><span id="total"></span><span id="stock">Disponible</span>
+<script>function update(){let q=Number(document.querySelector('#qty').value);document.querySelector('#total').textContent='$ '+(q*(q>=5?900:1000)).toLocaleString('es-AR');}document.querySelectorAll('select,input').forEach(x=>x.addEventListener('change',update));update();</script>
+</body></html>
