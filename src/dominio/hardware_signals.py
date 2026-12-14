@@ -55,6 +55,9 @@ def _families(folded: str) -> tuple[str, ...]:
     if re.search(r"\b(?:notebook|laptop)\b", folded):
         found.append("NOTEBOOK")
 
+    if re.search(r"\binflador(?:es)?\b", folded):
+        found.append("INFLADOR")
+
     return tuple(dict.fromkeys(found))
 
 
@@ -111,6 +114,9 @@ def _spec_signals(folded: str) -> tuple[str, ...]:
     ):
         for match in re.finditer(pattern, folded):
             found.append(match.group(0).upper())
+
+    for match in re.finditer(r"\b(\d{1,3}(?:[.,]\d{3})+|\d+)\s*mah\b", folded):
+        found.append(f"{int(match.group(1).replace('.', '').replace(',', ''))} MAH")
 
     return tuple(dict.fromkeys(found))
 

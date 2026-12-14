@@ -67,6 +67,12 @@ def test_brand_variant_and_specs_are_optional_evidence_signals():
     assert "8GB" in meaning.spec_signals
 
 
+def test_inflador_capacity_reaches_hardware_meaning_as_normalized_spec():
+    meaning = interpret_hardware_meaning(_hardware("Inflador X de 2.000 mAh"))
+    assert meaning.families == ("INFLADOR",)
+    assert "2000 MAH" in meaning.spec_signals
+
+
 def test_unknown_hardware_stays_unknown():
     meaning = interpret_hardware_meaning(_hardware("producto tecnológico sin detalle"))
     assert meaning.meaning_kind is HardwareMeaningKind.UNKNOWN

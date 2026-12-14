@@ -1,3 +1,4 @@
+from dataclasses import replace
 from decimal import Decimal
 
 import pytest
@@ -227,6 +228,117 @@ def test_hardware_single_family_does_not_cross_service_or_system_boundary():
     reasons = {item.evidence.evidence_id: item.reasons for item in context.excluded_evidence}
     assert EvidenceExclusionReason.BUNDLE_NOT_COMPARABLE in reasons["system"]
     assert EvidenceExclusionReason.HARDWARE_SERVICE_BOUNDARY in reasons["service"]
+
+
+def test_review_without_price_of_same_2000_mah_variant_is_attributable_once():
+    target_meaning = HardwareMeaning(
+        source_expression="Inflador X de 2.000 mAh",
+        meaning_kind=HardwareMeaningKind.SINGLE_COMPONENT_FAMILY,
+        provenance=_provenance("target-meaning"),
+        families=("INFLADOR",),
+        spec_signals=("2000 MAH",),
+    )
+    review_meaning = replace(
+        target_meaning,
+        source_expression="Reseña positiva del Inflador X 2.000 mAh",
+    )
+    target = _envelope(
+        SemanticObservationRole.HARDWARE_PRODUCT,
+        canonical=None,
+        market_scope="LOCAL_PRODUCT",
+        status=ObservationUnderstandingStatus.CLASSIFIED_ONLY,
+        meaning=target_meaning,
+    )
+    anchor = replace(
+        _record("target", role=SemanticObservationRole.HARDWARE_PRODUCT,
+                canonical=None, market_scope="LOCAL_PRODUCT", price_scope="PER_UNIT",
+                meaning=target_meaning),
+        price_value=None,
+    )
+    review = replace(
+        anchor,
+        evidence_id="review-2000",
+        raw_expression="Reseña positiva del Inflador X de 2.000 mAh",
+        price_value=None,
+        meaning=review_meaning,
+    )
+
+    other_variant = tuple(
+        replace(
+            review,
+            evidence_id=f"review-4000-{index}",
+            raw_expression="Reseña positiva del Inflador X de 4.000 mAh",
+            meaning=replace(
+                review_meaning,
+                source_expression="Inflador X de 4.000 mAh",
+                spec_signals=("4000 MAH",),
+            ),
+        )
+        for index in range(10)
+    )
+    unidentified = tuple(
+        replace(
+            review,
+            evidence_id=f"review-unknown-{index}",
+            raw_expression="Reseña positiva del Inflador X sin variante",
+            meaning=replace(
+                review_meaning,
+                source_expression="Inflador X sin variante",
+                spec_signals=(),
+            ),
+        )
+        for index in range(5)
+    )
+    context = SemanticEconomicEvidenceBridge(
+        (anchor, review, *other_variant, *unidentified)
+    ).resolve(target)
+
+    assert tuple(item.evidence_id for item in context.review_attributable_evidence) == ("review-2000",)
+    assert len(context.review_other_variant_evidence) == 10
+    assert len(context.review_pending_evidence) == 5
+    groups = (
+        context.review_attributable_evidence,
+        context.review_other_variant_evidence,
+        context.review_pending_evidence,
+    )
+    classified_ids = [item.evidence_id for group in groups for item in group]
+    assert len(classified_ids) == len(set(classified_ids)) == 16
+    assert set(classified_ids) == {item.evidence_id for item in (review, *other_variant, *unidentified)}
+    assert context.comparable_evidence == ()
+    assert all(
+        EvidenceExclusionReason.INVALID_PRICE not in item.reasons
+        for item in context.excluded_evidence
+        if item.evidence.evidence_id in classified_ids
+    )
+    assert context.review_validation_status == "EVIDENCIA_INSUFICIENTE"
+
+
+def test_hardware_offer_without_price_still_requires_valid_price():
+    meaning = _hardware_meaning(HardwareMeaningKind.SINGLE_COMPONENT_FAMILY, ("GPU",))
+    target = _envelope(
+        SemanticObservationRole.HARDWARE_PRODUCT,
+        canonical=None,
+        market_scope="GOODS_MARKET",
+        status=ObservationUnderstandingStatus.PARTIALLY_UNDERSTOOD,
+        meaning=meaning,
+    )
+    anchor = _record(
+        "target", role=SemanticObservationRole.HARDWARE_PRODUCT,
+        canonical=None, market_scope="GOODS_MARKET", price_scope="PER_UNIT",
+        meaning=meaning,
+    )
+    offer = replace(
+        anchor,
+        evidence_id="offer-without-price",
+        raw_expression="Oferta de GPU sin precio publicado",
+        price_value=None,
+    )
+
+    context = SemanticEconomicEvidenceBridge((anchor, offer)).resolve(target)
+
+    assert context.comparable_evidence == ()
+    assert EvidenceExclusionReason.INVALID_PRICE in context.excluded_evidence[1].reasons
+    assert context.review_attributable_evidence == ()
 
 
 def test_hardware_multi_component_and_service_like_conflict_are_not_ready():

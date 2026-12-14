@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 from decimal import Decimal
+import re
 from typing import Iterable
+import unicodedata
 
 from src.dominio.economic_evidence import (
     EconomicEvidenceContext,
@@ -88,8 +90,30 @@ class SemanticEconomicEvidenceBridge:
         self._candidate_results += len(candidates)
         excluded: list[ExcludedEconomicEvidence] = []
         comparable: list[EconomicEvidenceRecord] = []
+        review_attributable: list[EconomicEvidenceRecord] = []
+        review_other_variant: list[EconomicEvidenceRecord] = []
+        review_pending: list[EconomicEvidenceRecord] = []
         for item in candidates:
             reasons = self._exclusion_reasons(envelope, anchor, item)
+            if (
+                observation.semantic_role is SemanticObservationRole.HARDWARE_PRODUCT
+                and item.evidence_id != observation.observation_id
+                and _is_review(item)
+            ):
+                reasons = tuple(
+                    reason for reason in reasons
+                    if reason is not EvidenceExclusionReason.INVALID_PRICE
+                )
+                attribution = _review_variant_attribution(envelope.meaning, item.meaning)
+                if attribution == "OTHER_VARIANT":
+                    review_other_variant.append(item)
+                    reasons = _unique([*reasons, EvidenceExclusionReason.HARDWARE_VARIANT_MISMATCH])
+                elif attribution == "PENDING":
+                    review_pending.append(item)
+                    reasons = _unique([*reasons, EvidenceExclusionReason.UNKNOWN_SEMANTICS])
+                else:
+                    review_attributable.append(item)
+                reasons = _unique([*reasons, EvidenceExclusionReason.REVIEW_NOT_PRICE_EVIDENCE])
             if (
                 item.evidence_id == observation.observation_id
                 and observation.semantic_role not in _CONTEXT_REASON
@@ -142,6 +166,14 @@ class SemanticEconomicEvidenceBridge:
             provenance=(observation.observation_provenance, observation.interpretation_provenance),
             uncertainty=uncertainty,
             conflicted_dimensions=conflicted_dimensions,
+            review_attributable_evidence=tuple(review_attributable),
+            review_other_variant_evidence=tuple(review_other_variant),
+            review_pending_evidence=tuple(review_pending),
+            review_validation_status=(
+                "EVIDENCIA_INSUFICIENTE"
+                if review_attributable or review_other_variant or review_pending
+                else None
+            ),
         )
 
     @staticmethod
@@ -505,6 +537,37 @@ def _conflicted_dimensions(item: EconomicEvidenceRecord | None) -> tuple[str, ..
 def _unique(reasons: list[EvidenceExclusionReason]) -> tuple[EvidenceExclusionReason, ...]:
     present = set(reasons)
     return tuple(reason for reason in EvidenceExclusionReason if reason in present)
+
+
+def _is_review(item: EconomicEvidenceRecord) -> bool:
+    folded = unicodedata.normalize("NFKD", item.raw_expression).casefold()
+    folded = "".join(char for char in folded if not unicodedata.combining(char))
+    return bool(re.search(r"\bresena\b", folded))
+
+
+def _mah_capacity(meaning: object | None) -> int | None:
+    if not isinstance(meaning, HardwareMeaning):
+        return None
+    text = " ".join((*meaning.variant_signals, *meaning.spec_signals, meaning.source_expression))
+    values = {
+        int(match.replace(".", "").replace(",", ""))
+        for match in re.findall(r"\b(?:\d{1,3}(?:[.,]\d{3})+|\d+)\s*(?=mah\b)", text.casefold())
+    }
+    return next(iter(values)) if len(values) == 1 else None
+
+
+def _review_variant_attribution(target: object | None, review: object | None) -> str:
+    if not isinstance(target, HardwareMeaning) or not isinstance(review, HardwareMeaning):
+        return "PENDING"
+    if not target.families or not review.families:
+        return "PENDING"
+    if set(target.families) != set(review.families):
+        return "OTHER_VARIANT"
+    target_capacity = _mah_capacity(target)
+    review_capacity = _mah_capacity(review)
+    if target_capacity is None or review_capacity is None:
+        return "PENDING"
+    return "ATTRIBUTABLE" if target_capacity == review_capacity else "OTHER_VARIANT"
 
 
 def _economic_object_kind(role: SemanticObservationRole) -> EconomicObjectKind:

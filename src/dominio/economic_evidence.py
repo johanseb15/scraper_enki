@@ -298,6 +298,8 @@ class EvidenceExclusionReason(Enum):
     CURRENCY_MISMATCH = "CURRENCY_MISMATCH"
     HARDWARE_SERVICE_BOUNDARY = "HARDWARE_SERVICE_BOUNDARY"
     HARDWARE_FAMILY_MISMATCH = "HARDWARE_FAMILY_MISMATCH"
+    HARDWARE_VARIANT_MISMATCH = "HARDWARE_VARIANT_MISMATCH"
+    REVIEW_NOT_PRICE_EVIDENCE = "REVIEW_NOT_PRICE_EVIDENCE"
     BUNDLE_NOT_COMPARABLE = "BUNDLE_NOT_COMPARABLE"
     INSUFFICIENT_SCOPE = "INSUFFICIENT_SCOPE"
     INVALID_PRICE = "INVALID_PRICE"
@@ -369,6 +371,10 @@ class EconomicEvidenceContext:
     provenance: tuple[KnowledgeProvenance, ...]
     uncertainty: tuple[str, ...] = ()
     conflicted_dimensions: tuple[str, ...] = ()
+    review_attributable_evidence: tuple[EconomicEvidenceRecord, ...] = ()
+    review_other_variant_evidence: tuple[EconomicEvidenceRecord, ...] = ()
+    review_pending_evidence: tuple[EconomicEvidenceRecord, ...] = ()
+    review_validation_status: str | None = None
 
     @property
     def exclusion_reasons(self) -> tuple[EvidenceExclusionReason, ...]:
