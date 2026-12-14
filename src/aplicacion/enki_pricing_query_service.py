@@ -121,14 +121,36 @@ def resolver_consulta_pricing(
             evidence_probe=evidence_probe,
         )
 
-    if parsed.metadata.clarification_required:
-        return _clarification(parsed)
-
+    # Terminal eligibility must run before clarification selection.
+    # Unsupported requests should fail closed immediately instead of asking
+    # follow-up questions that cannot make the request eligible in v1.
     if parsed.is_bundle or len(parsed.canonical_services) != 1:
         return _unsupported(parsed, "SINGLE_CANONICAL_SERVICE_REQUIRED")
 
     if parsed.economic_object_kind != EconomicObjectKind.SERVICE:
         return _unsupported(parsed, "SERVICE_ONLY_V1")
+
+    if parsed.intent_action == IntentAction.EVALUATE_PRICE:
+        if parsed.price.currency != "ARS":
+            return _unsupported(parsed, "ARS_ONLY_V1")
+        if parsed.price.value is None:
+            return _unsupported(parsed, "EXACT_PRICE_REQUIRED_FOR_EVALUATION")
+        if parsed.price.type not in {
+            PriceType.EXACT,
+            PriceType.PER_HOUR,
+            PriceType.PER_MONTH,
+            PriceType.PER_VISIT,
+            PriceType.PER_UNIT,
+        }:
+            return _unsupported(parsed, "EXACT_PRICE_REQUIRED_FOR_EVALUATION")
+    elif parsed.intent_action not in {
+        IntentAction.SUGGEST_PRICE,
+        IntentAction.MARKET_REFERENCE,
+    }:
+        return _unsupported(parsed, "UNSUPPORTED_INTENT")
+
+    if parsed.metadata.clarification_required:
+        return _clarification(parsed)
 
     canonical_service = parsed.canonical_services[0]
 
@@ -163,17 +185,7 @@ def resolver_consulta_pricing(
     proposed_price: Decimal | None = None
 
     if parsed.intent_action == IntentAction.EVALUATE_PRICE:
-        if parsed.price.currency != "ARS":
-            return _unsupported(parsed, "ARS_ONLY_V1")
-        if parsed.price.value is None:
-            return _unsupported(parsed, "EXACT_PRICE_REQUIRED_FOR_EVALUATION")
-        if parsed.price.type not in {PriceType.EXACT, PriceType.PER_HOUR, PriceType.PER_MONTH, PriceType.PER_VISIT, PriceType.PER_UNIT}:
-            return _unsupported(parsed, "EXACT_PRICE_REQUIRED_FOR_EVALUATION")
         proposed_price = Decimal(str(parsed.price.value))
-    elif parsed.intent_action in {IntentAction.SUGGEST_PRICE, IntentAction.MARKET_REFERENCE}:
-        proposed_price = None
-    else:
-        return _unsupported(parsed, "UNSUPPORTED_INTENT")
 
     evidence = evaluar_precio(
         cohorts,
